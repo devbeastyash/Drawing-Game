@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sketch & Guess</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section id="home-screen" class="screen active">
+        <div class="card">
+          <h1>Sketch &amp; Guess</h1>
+          <p class="tagline">Draw, guess, and race the clock with friends.</p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="home-nickname">Nickname</label>
+              <input id="home-nickname" type="text" placeholder="Enter nickname" maxlength="15" />
+            </div>
+            <div class="spacer"></div>
+            <div class="form-group">
+              <h2>Create Room</h2>
+              <label for="rounds">Rounds</label>
+              <input id="rounds" type="number" min="1" max="10" value="3" />
+              <label for="round-time">Round Duration (seconds)</label>
+              <input id="round-time" type="number" min="30" max="180" value="80" />
+              <label for="max-players">Max Players</label>
+              <input id="max-players" type="number" min="2" max="8" value="8" />
+              <button id="create-room-btn">Create Room</button>
+            </div>
+            <div class="form-group">
+              <h2>Join Room</h2>
+              <label for="room-code">Room Code</label>
+              <input id="room-code" type="text" placeholder="ABCDE" maxlength="5" />
+              <button id="join-room-btn" class="secondary">Join Room</button>
+            </div>
+          </div>
+          <p id="home-error" class="error"></p>
+        </div>
+      </section>
+
+      <section id="lobby-screen" class="screen hidden">
+        <div class="card lobby">
+          <div class="lobby-header">
+            <div>
+              <h2>Room Lobby</h2>
+              <p id="lobby-code"></p>
+            </div>
+            <button id="start-game-btn">Start Game</button>
+          </div>
+          <div class="lobby-body">
+            <div>
+              <h3>Players</h3>
+              <ul id="lobby-players"></ul>
+            </div>
+            <div>
+              <h3>Settings</h3>
+              <p id="lobby-settings"></p>
+            </div>
+          </div>
+          <p id="lobby-status"></p>
+          <button id="back-home-btn" class="secondary">Leave Room</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen hidden">
+        <div class="game-layout">
+          <div class="canvas-panel">
+            <div class="toolbar">
+              <div class="colors" id="color-palette"></div>
+              <div class="sizes">
+                <label for="brush-size">Brush</label>
+                <input id="brush-size" type="range" min="2" max="20" value="6" />
+              </div>
+              <button id="undo-btn" class="ghost">Undo</button>
+              <button id="clear-btn" class="ghost">Clear</button>
+            </div>
+            <canvas id="drawing-canvas" width="900" height="600"></canvas>
+          </div>
+          <div class="sidebar">
+            <div class="round-info">
+              <p id="round-label"></p>
+              <p id="drawer-label"></p>
+              <p id="word-display"></p>
+              <p id="timer-display"></p>
+              <p id="status-message"></p>
+            </div>
+            <div class="scoreboard">
+              <h3>Players</h3>
+              <ul id="score-list"></ul>
+            </div>
+            <div class="chat-panel">
+              <div id="chat-log"></div>
+              <input id="chat-input" type="text" placeholder="Type your guess..." />
+              <button id="send-chat-btn">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen hidden">
+        <div class="card">
+          <h2>Game Over</h2>
+          <ol id="final-leaderboard"></ol>
+          <div class="end-buttons">
+            <button id="play-again-btn">Play Again</button>
+            <button id="home-btn" class="secondary">Return Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="word-modal" class="word-modal hidden">
+      <div class="card word-card">
+        <h3>Choose a word</h3>
+        <div id="word-options" class="word-options"></div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="client.js"></script>
+  </body>
+</html>

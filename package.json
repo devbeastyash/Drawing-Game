@@ -1,0 +1,14 @@
+{
+  "name": "multiplayer-drawing-game",
+  "version": "1.0.0",
+  "description": "Real-time online drawing and guessing game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}
